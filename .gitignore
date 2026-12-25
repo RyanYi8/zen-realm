@@ -1,0 +1,28 @@
+# 本地设计资料、交互稿与评审记录
+/docs/
+
+# 微信开发者工具本地配置
+/project.private.config.json
+
+# 依赖、构建产物与日志
+node_modules/
+miniprogram_npm/
+/dist/
+/coverage/
+*.log
+
+# 环境变量、签名文件与本地数据备份
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+/backups/
+
+# 系统与编辑器文件
+.DS_Store
+.vscode/
+.idea/

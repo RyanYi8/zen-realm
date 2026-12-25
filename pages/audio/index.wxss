@@ -1,0 +1,88 @@
+.track-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  box-shadow: var(--shadow-card);
+  border: 2rpx solid rgba(232, 227, 217, 0.75);
+}
+
+.track-ico {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 20rpx;
+  background: var(--bg-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.track-ico-img {
+  width: 38rpx;
+  height: 38rpx;
+}
+
+.track-mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.track-name {
+  font-size: 26rpx;
+  color: var(--text-ink);
+  font-weight: 500;
+}
+
+.track-vol {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.track-slider {
+  margin: 4rpx 0 0;
+}
+
+.timer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timer-left {
+  flex: 1;
+}
+
+.timer-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-ink);
+}
+
+.timer-val {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.timer-sub {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-top: 6rpx;
+}
+
+.lock-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 28rpx;
+}

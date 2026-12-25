@@ -1,0 +1,63 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav title="收藏与记录" />
+
+  <view class="pad rec-pad">
+    <view class="seg">
+      <view class="seg-btn {{activeTab === 'fav' ? 'active' : ''}}" data-tab="fav" bindtap="onSwitchTab">我的收藏</view>
+      <view class="seg-btn {{activeTab === 'hist' ? 'active' : ''}}" data-tab="hist" bindtap="onSwitchTab">阅读历史</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'fav'}}" class="pills rec-pills">
+      <view
+        wx:for="{{favSubs}}"
+        wx:key="*this"
+        class="pill {{favSub === item ? 'active' : ''}}"
+        data-sub="{{item}}"
+        bindtap="onSwitchSub"
+      >{{item}}</view>
+    </view>
+
+    <block wx:if="{{items.length}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        class="card rec-card {{item.offline ? 'rec-offline' : ''}}"
+        data-route="{{item.route}}"
+        data-offline="{{item.offline}}"
+        bindtap="onItemTap"
+      >
+        <view class="rec-info">
+          <view class="rec-tags">
+            <text class="tag tag-regular">{{item.typeLabel}}</text>
+            <text wx:if="{{item.offline}}" class="tag tag-ended">已下线</text>
+          </view>
+          <view class="rec-title">{{item.title}}</view>
+          <view class="rec-sub">{{item.sub}}</view>
+        </view>
+
+        <view
+          wx:if="{{item.kind === 'fav' && !item.offline}}"
+          class="rec-star"
+          data-kind="fav"
+          data-bucket="{{item.bucket}}"
+          data-id="{{item.id}}"
+          catchtap="onRemoveTap"
+        >★</view>
+
+        <view
+          wx:if="{{item.offline}}"
+          class="btn-outline rec-remove-btn"
+          data-kind="{{item.kind}}"
+          data-bucket="{{item.bucket}}"
+          data-hist-type="{{item.histType}}"
+          data-id="{{item.id}}"
+          catchtap="onRemoveTap"
+        >移除</view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-tip">
+      {{activeTab === 'fav' ? '暂无收藏记录' : '暂无阅读历史'}}
+    </view>
+  </view>
+</view>

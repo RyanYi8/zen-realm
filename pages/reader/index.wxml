@@ -1,0 +1,173 @@
+<view class="reader-shell reader-bg-{{theme}}">
+  <zen-nav title="{{book ? book.title : '沉浸读书'}}" theme="{{theme}}" />
+
+  <block wx:if="{{book && chapter}}">
+    <!-- 正文滚动区：点击屏幕中央显隐工具栏，自动追踪段落位置 -->
+    <scroll-view
+      scroll-y
+      class="reader-scroll"
+      style="height: calc(100vh - {{navTotalHeight}}px);"
+      scroll-into-view="{{scrollIntoId}}"
+      bindscroll="onReaderScroll"
+    >
+      <view class="reader-body" bindtap="onToggleToolbar">
+        <view class="reader-meta-row">
+          <text class="reader-meta-txt">{{book.author}} · {{chapter.title}}</text>
+          <view
+            wx:if="{{chapter.annotation && chapter.annotation.length}}"
+            class="anno-toggle"
+            catchtap="onToggleAnnotation"
+          >{{showAnnotation ? '看原典' : '白话简注'}}</view>
+        </view>
+
+        <!-- 原典分段渲染（每段带稳定 id 供精确续读与书签定位） -->
+        <block wx:if="{{!showAnnotation}}">
+          <view
+            wx:for="{{chapter.paragraphs}}"
+            wx:key="*this"
+            id="para-{{index}}"
+            class="para-item serif"
+            style="font-size: {{fontSizeRpx}}rpx;"
+          >{{item}}</view>
+        </block>
+
+        <!-- 白话简注 -->
+        <block wx:else>
+          <view
+            wx:for="{{chapter.annotation}}"
+            wx:key="*this"
+            class="para-item serif"
+            style="font-size: {{fontSizeRpx}}rpx;"
+          >{{item}}</view>
+        </block>
+
+        <!-- 经文版本与范围说明 -->
+        <view class="edition-foot">
+          <view>底本：{{book.sourceEdition}}</view>
+          <view>范围：{{book.scope}} · 简注：{{book.annotationSource}}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部悬浮工具栏（短章也固定贴底，深色模式下自动适配） -->
+    <view class="reader-toolbar toolbar-{{theme}} {{showToolbar ? '' : 'hide'}}">
+      <view class="reader-prog-row">
+        <slider
+          class="reader-slider"
+          min="0"
+          max="100"
+          value="{{pct}}"
+          activeColor="#6B7C6E"
+          backgroundColor="{{theme === 'dark' ? '#3E4641' : '#E4DFD5'}}"
+          block-size="14"
+          block-color="#6B7C6E"
+          bindchange="onProgressSliderChange"
+        />
+        <text class="reader-prog-txt">{{chapterIndex + 1}}/{{book.chapters.length}}章 · {{pct}}%</text>
+      </view>
+      <view class="reader-tools-grid">
+        <view class="reader-tool-btn" data-modal="font" bindtap="onOpenModal">
+          <text class="tool-badge">{{fontLabel}}</text>
+          <text class="tool-lbl">字号</text>
+        </view>
+        <view class="reader-tool-btn" data-modal="theme" bindtap="onOpenModal">
+          <text class="tool-badge">色</text>
+          <text class="tool-lbl">背景</text>
+        </view>
+        <view class="reader-tool-btn" data-modal="toc" bindtap="onOpenModal">
+          <text class="tool-badge">目</text>
+          <text class="tool-lbl">目录</text>
+        </view>
+        <view class="reader-tool-btn" data-modal="bookmarks" bindtap="onOpenModal">
+          <text class="tool-badge">签</text>
+          <text class="tool-lbl">书签</text>
+        </view>
+        <view class="reader-tool-btn" bindtap="onToggleFav">
+          <text class="tool-badge">{{isFav ? '★' : '☆'}}</text>
+          <text class="tool-lbl">{{isFav ? '已收藏' : '收藏'}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-tip">该经书已下线或不存在</view>
+
+  <!-- 字号弹窗（4 档） -->
+  <view wx:if="{{activeModal === 'font'}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">阅读字号</view>
+      <view class="grid-4-opt">
+        <view
+          wx:for="{{fontLabels}}"
+          wx:key="*this"
+          class="{{fontLevel === index ? 'btn-sm-primary' : 'btn-outline'}} opt-btn"
+          data-level="{{index}}"
+          bindtap="onSelectFont"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 背景主题弹窗（3 种） -->
+  <view wx:if="{{activeModal === 'theme'}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">阅读背景</view>
+      <view class="grid-3-opt">
+        <view
+          wx:for="{{themeOptions}}"
+          wx:key="id"
+          class="{{theme === item.id ? 'btn-sm-primary' : 'btn-outline'}} opt-btn"
+          data-theme="{{item.id}}"
+          bindtap="onSelectTheme"
+        >{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目录弹窗 -->
+  <view wx:if="{{activeModal === 'toc'}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">目录 · {{book.title}}</view>
+      <view class="toc-meta">{{book.author}} · {{book.scope}}</view>
+      <view
+        wx:for="{{book.chapters}}"
+        wx:key="title"
+        class="menu-item {{chapterIndex === index ? 'toc-active' : ''}}"
+        data-idx="{{index}}"
+        bindtap="onSelectChapter"
+      >
+        <text>{{item.title}}</text>
+        <text class="menu-r">{{chapterIndex === index ? '当前' : '›'}}</text>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModal">关闭</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 书签弹窗（添加、查看、跳转、删除） -->
+  <view wx:if="{{activeModal === 'bookmarks'}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="bm-head">
+        <view class="modal-title bm-title">本书书签 ({{bookmarks.length}})</view>
+        <view class="btn-sm-primary" bindtap="onAddBookmark">添加当前位置</view>
+      </view>
+
+      <scroll-view scroll-y class="bm-list" wx:if="{{bookmarks.length}}">
+        <view wx:for="{{bookmarks}}" wx:key="id" class="bm-item">
+          <view class="bm-info" data-id="{{item.id}}" bindtap="onJumpBookmark">
+            <view class="bm-ch">{{item.chapterTitle}} · 第 {{item.paragraphIndex + 1}} 段 ({{item.pct}}%)</view>
+            <view class="bm-snip">{{item.snippet}}…</view>
+            <view class="bm-time">{{item.timeLabel}} 添加 · 点击跳转</view>
+          </view>
+          <view class="btn-outline bm-del" data-id="{{item.id}}" bindtap="onDeleteBookmark">删除</view>
+        </view>
+      </scroll-view>
+      <view wx:else class="empty-bm">暂无书签，点击右上角可记录当前段落</view>
+
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModal">关闭</view>
+      </view>
+    </view>
+  </view>
+</view>

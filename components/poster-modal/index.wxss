@@ -1,0 +1,88 @@
+.pm-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(28, 28, 26, 0.52);
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36rpx;
+}
+
+.pm-box {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 36rpx;
+  padding: 32rpx;
+  text-align: center;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+}
+
+.pm-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C2C2A;
+  margin-bottom: 20rpx;
+}
+
+.pm-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.pm-canvas {
+  width: 260px;
+  height: 357px;
+  border-radius: 20rpx;
+  border: 2rpx solid #E8E3D9;
+  overflow: hidden;
+}
+
+.pm-tip {
+  font-size: 24rpx;
+  color: #A67B5B;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.pm-auth-row {
+  margin-bottom: 16rpx;
+}
+
+.pm-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.pm-btn-outline {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #E8E3D9;
+  background: #FFFFFF;
+  color: #2C2C2A;
+  font-size: 26rpx;
+}
+
+.pm-btn-primary {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 999rpx;
+  background: #6B7C6E;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.pm-close-link {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #7A7974;
+  padding: 8rpx 0;
+}

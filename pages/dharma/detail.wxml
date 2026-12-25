@@ -1,0 +1,101 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav
+    title="法会详情"
+    rightIcon="{{event ? (isFav ? '★' : '☆') : ''}}"
+    rightActive="{{isFav}}"
+    bind:righttap="onToggleFav"
+  />
+
+  <view wx:if="{{event}}" class="pad detail-pad">
+    <!-- 基本信息卡片 -->
+    <view class="card">
+      <view class="tag-row">
+        <text class="tag {{status.tagCls}}">{{status.text}}</text>
+        <text wx:if="{{event.isDemo}}" class="tag tag-regular">示例日程</text>
+      </view>
+      <view class="detail-title">{{event.title}}</view>
+      <view class="detail-sub">
+        <text wx:if="{{event.isDemo}}">示例 · </text>{{event.subtitle}}
+      </view>
+
+      <view class="info-list">
+        <view class="info-row">
+          <text class="info-k">时间：</text>
+          <text class="info-v">{{event.fullDateRange}}</text>
+        </view>
+        <view class="info-row" bindtap="onLocationTap">
+          <text class="info-k">地点：</text>
+          <text class="info-v">{{event.location}} <text class="info-act">[复制/地图]</text></text>
+        </view>
+        <view class="info-row" bindtap="onPhoneTap">
+          <text class="info-k">客堂：</text>
+          <text class="info-v">{{event.phone}} <text class="info-act">[复制]</text></text>
+        </view>
+        <view class="info-row">
+          <text class="info-k">对象：</text>
+          <text class="info-v">{{event.target}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-k">注意：</text>
+          <text class="info-v">{{event.note}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 简介 -->
+    <view wx:if="{{event.intro}}" class="card">
+      <view class="sec-title">法会简介</view>
+      <view class="intro-text">{{event.intro}}</view>
+    </view>
+
+    <!-- 时间轴流程 -->
+    <view class="card">
+      <view class="sec-title">法会流程</view>
+      <view wx:for="{{event.timeline}}" wx:key="time" class="timeline-row">
+        <view class="tl-dot"></view>
+        <view class="tl-body">
+          <text class="tl-time">{{item.time}}</text>
+          <text class="tl-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 来源与有效期声明 -->
+    <view class="meta-box">
+      <view>来源：{{event.source}}</view>
+      <view>更新时间：{{event.updatedAt}} · 有效期至：{{event.validUntil}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip">该法会信息已下线或不存在</view>
+
+  <!-- 底部固定双按钮 -->
+  <view wx:if="{{event}}" class="fixed-bottom-bar">
+    <view class="btn-outline bottom-btn" bindtap="onAddCalendar">存入手机日历</view>
+    <view class="btn-primary bottom-btn" bindtap="onOpenPoster">生成分享海报</view>
+  </view>
+
+  <!-- 日历写入降级提示弹窗 -->
+  <view wx:if="{{calendarFailModal}}" class="modal-mask" bindtap="onCloseCalendarModal">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">无法写入系统日历</view>
+      <view class="modal-desc">{{calendarFailTip}}</view>
+      <view wx:if="{{calendarAuthDenied}}" class="auth-btn-wrap">
+        <view class="btn-outline full-outline" bindtap="onOpenCalendarSetting">前往开启日历权限</view>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseCalendarModal">关闭</view>
+        <view class="btn-primary" bindtap="onCopyEventInfo">复制活动信息</view>
+      </view>
+    </view>
+  </view>
+
+  <poster-modal
+    visible="{{posterVisible}}"
+    type="event"
+    payload="{{posterPayload}}"
+    copyText="{{posterCopyText}}"
+    copyLabel="复制活动信息"
+    bind:close="onClosePoster"
+  />
+</view>

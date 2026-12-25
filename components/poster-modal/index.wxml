@@ -1,0 +1,20 @@
+<view wx:if="{{visible}}" class="pm-mask" bindtap="onClose">
+  <view class="pm-box" catchtap="noop">
+    <view class="pm-title">分享海报预览</view>
+    <view class="pm-canvas-wrap">
+      <canvas id="posterCanvas" type="2d" class="pm-canvas"></canvas>
+    </view>
+
+    <view wx:if="{{statusTip}}" class="pm-tip">{{statusTip}}</view>
+
+    <view wx:if="{{authDenied}}" class="pm-auth-row">
+      <view class="pm-btn-outline" bindtap="onOpenSetting">前往开启相册权限</view>
+    </view>
+
+    <view class="pm-actions">
+      <view class="pm-btn-outline" bindtap="onCopyTap">{{copyLabel}}</view>
+      <view class="pm-btn-primary" bindtap="onSaveTap">{{saving ? '保存中...' : '保存到相册'}}</view>
+    </view>
+    <view class="pm-close-link" bindtap="onClose">关闭预览</view>
+  </view>
+</view>

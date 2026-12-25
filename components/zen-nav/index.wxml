@@ -1,0 +1,17 @@
+<view class="zen-nav-fixed theme-{{theme}}" style="padding-top: {{statusBarHeight}}px; height: {{totalHeight}}px;">
+  <view class="zen-nav-inner" style="height: {{navBarHeight}}px;">
+    <view wx:if="{{showBack}}" class="zen-nav-back" bindtap="onBackTap">
+      <text class="zen-nav-back-arrow">‹</text>
+    </view>
+    <view class="zen-nav-title" style="max-width: calc(100% - {{capsuleRightSpace * 2}}px);">{{title}}</view>
+    <view
+      wx:if="{{rightIcon}}"
+      class="zen-nav-right {{rightActive ? 'active' : ''}}"
+      style="right: {{capsuleRightSpace}}px;"
+      bindtap="onRightTap"
+    >
+      <text>{{rightIcon}}</text>
+    </view>
+  </view>
+</view>
+<view wx:if="{{placeholder}}" style="height: {{totalHeight}}px;"></view>

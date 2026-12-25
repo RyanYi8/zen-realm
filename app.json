@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/audio/index",
+    "pages/library/index",
+    "pages/profile/index",
+    "pages/dharma/calendar",
+    "pages/dharma/detail",
+    "pages/article/detail",
+    "pages/reader/index",
+    "pages/tools/meditation",
+    "pages/tools/muyu",
+    "pages/profile/records",
+    "pages/profile/settings"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "慧心禅境",
+    "navigationBarBackgroundColor": "#F5F2EB",
+    "backgroundColor": "#F5F2EB",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7A7974",
+    "selectedColor": "#6B7C6E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "禅境",
+        "iconPath": "assets/images/tab-home.png",
+        "selectedIconPath": "assets/images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/audio/index",
+        "text": "听音",
+        "iconPath": "assets/images/tab-audio.png",
+        "selectedIconPath": "assets/images/tab-audio-active.png"
+      },
+      {
+        "pagePath": "pages/library/index",
+        "text": "文库",
+        "iconPath": "assets/images/tab-library.png",
+        "selectedIconPath": "assets/images/tab-library-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/images/tab-profile.png",
+        "selectedIconPath": "assets/images/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

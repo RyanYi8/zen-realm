@@ -1,0 +1,120 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav title="电子木鱼" />
+
+  <view class="pad muyu-pad">
+    <!-- 木鱼交互舞台 -->
+    <view class="muyu-stage" bindtap="onTapMuyu">
+      <view wx:if="{{rippleKey > 0}}" class="muyu-ripple ripple-{{rippleKey % 2}}"></view>
+
+      <!-- 浮现文字 -->
+      <view wx:for="{{pops}}" wx:key="id" class="merit-pop serif">{{item.text}}</view>
+
+      <view class="muyu-wrap {{hitAnim ? 'hit' : ''}}">
+        <image class="muyu-body-img" src="/assets/images/muyu-body.png" mode="aspectFit" />
+        <image class="muyu-mallet-img {{hitAnim ? 'hit' : ''}}" src="/assets/images/muyu-mallet.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 计数展示 -->
+    <view class="muyu-stats">
+      <view class="muyu-lbl">今日敲击（跨日自动归零）</view>
+      <view class="muyu-num">{{todayCount}}</view>
+      <view class="muyu-total">累计敲击 {{totalCount}} 次 · 当日满 10 次自动打卡</view>
+    </view>
+
+    <!-- 木鱼设置卡 -->
+    <view class="menu-card">
+      <view class="menu-item">
+        <text>木鱼敲击音效</text>
+        <view class="zen-sw {{soundOn ? 'on' : ''}}" bindtap="onToggleSound">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="menu-item">
+        <text>触感震动反馈</text>
+        <view class="zen-sw {{vibrateOn ? 'on' : ''}}" bindtap="onToggleVibrate">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onOpenTextModal">
+        <text>悬浮文字显示</text>
+        <view class="menu-r">
+          <text>{{floatText}}</text>
+          <text>›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onOpenAudioModal">
+        <text>背景白噪音</text>
+        <view class="menu-r">
+          <text class="bg-summary">{{activeBgSummary}}</text>
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作按钮 -->
+    <view class="muyu-btn-row">
+      <view class="btn-outline muyu-act-btn" bindtap="onOpenResetModal">重新计数</view>
+      <view class="btn-primary muyu-act-btn" bindtap="onToggleAuto">
+        {{autoRunning ? '停止自动' : '自动敲击'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 重新计数二次确认弹窗 -->
+  <view wx:if="{{showResetModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">确认重新计数？</view>
+      <view class="modal-desc">仅清除「今日敲击」显示（首页同步归零），累计敲击次数与今日已完成打卡均保留。</view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModals">取消</view>
+        <view class="btn-danger" bindtap="onConfirmResetToday">确认清零</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮文字设置弹窗 -->
+  <view wx:if="{{showTextModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">悬浮文字设置</view>
+      <view class="modal-desc">输入自定义提示语，留空则关闭悬浮文字</view>
+      <view class="preset-chips">
+        <view
+          wx:for="{{textPresets}}"
+          wx:key="*this"
+          class="pill"
+          data-text="{{item}}"
+          bindtap="onPickTextPreset"
+        >{{item}}</view>
+      </view>
+      <input
+        class="text-input"
+        maxlength="12"
+        value="{{textDraft}}"
+        placeholder="留空即关闭"
+        bindinput="onTextInput"
+      />
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModals">取消</view>
+        <view class="btn-primary" bindtap="onSaveFloatText">保存</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 背景白噪音选择弹窗 -->
+  <view wx:if="{{showAudioModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">选择背景白噪音</view>
+      <view class="modal-desc">与「听音」共用混音状态，最多同时播放 4 轨</view>
+      <view wx:for="{{bgTracks}}" wx:key="id" class="menu-item">
+        <text>{{item.name}}</text>
+        <view class="zen-sw {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleBgTrack">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-primary" bindtap="onCloseModals">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

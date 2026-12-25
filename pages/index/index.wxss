@@ -1,0 +1,22 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 500;
+  letter-spacing: 8rpx;
+  color: #2c2a29;
+}
+
+.subtitle {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  letter-spacing: 6rpx;
+  color: #7a746c;
+}

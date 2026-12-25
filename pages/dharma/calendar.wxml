@@ -1,0 +1,82 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav title="法会日历" />
+
+  <view class="pad cal-pad">
+    <!-- 公农历月历卡 -->
+    <view class="card">
+      <view class="cal-head">
+        <view class="btn-outline cal-nav-btn" bindtap="onPrevMonth">‹</view>
+        <view class="cal-month-title">{{year}}年 {{month}}月</view>
+        <view class="btn-outline cal-nav-btn" bindtap="onNextMonth">›</view>
+      </view>
+
+      <view class="cal-grid">
+        <view wx:for="{{weekdays}}" wx:key="*this" class="cal-wk">{{item}}</view>
+        <block wx:for="{{cells}}" wx:key="key">
+          <view wx:if="{{item.empty}}" class="cal-empty"></view>
+          <view
+            wx:else
+            class="cal-cell {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'active' : ''}}"
+            data-ymd="{{item.ymd}}"
+            bindtap="onSelectDate"
+          >
+            <view class="cal-so">{{item.day}}</view>
+            <view class="cal-ln {{item.isTerm ? 'term' : ''}}">{{item.lunarLabel}}</view>
+            <view wx:if="{{item.hasEvent}}" class="cal-dot"></view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 近期安排 / 常年日历 分段器 -->
+    <view class="seg">
+      <view class="seg-btn {{activeTab === 'recent' ? 'active' : ''}}" data-tab="recent" bindtap="onSwitchTab">近期安排</view>
+      <view class="seg-btn {{activeTab === 'regular' ? 'active' : ''}}" data-tab="regular" bindtap="onSwitchTab">常年日历</view>
+    </view>
+
+    <view class="demo-tip">示例日程（东八区 · 地藏古寺时间）· 实际安排以寺院正式公告为准</view>
+
+    <!-- 近期安排列表 -->
+    <block wx:if="{{activeTab === 'recent'}}">
+      <view wx:if="{{selectedDate}}" class="filter-bar">
+        <text class="filter-label">当前筛选：{{selectedDate}}</text>
+        <view class="btn-outline filter-reset" bindtap="onClearDateFilter">查看当月全部</view>
+      </view>
+
+      <block wx:if="{{filteredEvents.length}}">
+        <view
+          wx:for="{{filteredEvents}}"
+          wx:key="id"
+          class="card ev-card"
+          data-id="{{item.id}}"
+          bindtap="onOpenEvent"
+        >
+          <view class="ev-tag-row">
+            <text class="tag {{item.status.tagCls}}">{{item.status.text}}</text>
+            <text wx:if="{{item.isDemo}}" class="tag tag-regular">示例</text>
+          </view>
+          <view class="ev-title">{{item.title}}</view>
+          <view class="ev-meta">时间：{{item.date}} · {{item.timeRange}}</view>
+          <view class="ev-foot">
+            <text class="ev-meta">地点：{{item.location}}</text>
+            <text class="ev-link">查看详情 ›</text>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="card empty-day">
+        {{selectedDate ? '当天暂无安排' : '当月暂无安排'}}
+      </view>
+    </block>
+
+    <!-- 常年日历重复规则 -->
+    <block wx:else>
+      <view wx:for="{{recurringRules}}" wx:key="id" class="card">
+        <text class="tag tag-regular">常年重复规则</text>
+        <view class="ev-title">{{item.title}}</view>
+        <view class="rule-cycle">周期：{{item.rule}} · {{item.timeRange}}</view>
+        <view class="ev-meta">地点：{{item.location}}</view>
+        <view class="rule-desc">{{item.desc}}</view>
+      </view>
+    </block>
+  </view>
+</view>

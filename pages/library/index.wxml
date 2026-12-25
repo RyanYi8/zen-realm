@@ -1,0 +1,69 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <image class="ink-bg-img" src="/assets/images/ink-bg.png" mode="aspectFill" />
+
+  <view class="brand-head" style="padding-top: {{statusBarHeight + 28}}px;">
+    <view class="brand-name">文库</view>
+  </view>
+
+  <view class="pad">
+    <!-- 搜索栏：仅局部刷新下方列表，保证连续输入不失焦 -->
+    <view class="search-bar">
+      <image class="search-ico" src="/assets/images/ico-search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="搜索书名、译者或分类"
+        placeholder-style="color: #9A9890;"
+        value="{{query}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+    </view>
+
+    <!-- 分类胶囊 -->
+    <scroll-view scroll-x class="pills-scroll" enable-flex>
+      <view class="pills">
+        <view
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="pill {{activeCat === item ? 'active' : ''}}"
+          data-cat="{{item}}"
+          bindtap="onCategoryTap"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- 最近阅读续读卡片 -->
+    <view wx:if="{{lastBook}}" class="card resume-card">
+      <view class="resume-left">
+        <view class="resume-tag">继续阅读</view>
+        <view class="resume-title">{{lastBook.title}}</view>
+        <view class="resume-sub">上次读至 {{lastBook.pct}}%</view>
+      </view>
+      <view class="btn-sm-primary" data-id="{{lastBook.id}}" bindtap="onOpenBook">继续</view>
+    </view>
+
+    <!-- 书架列表 -->
+    <view wx:if="{{books.length}}">
+      <view
+        wx:for="{{books}}"
+        wx:key="id"
+        class="book-card"
+        data-id="{{item.id}}"
+        bindtap="onOpenBook"
+      >
+        <view class="book-cover">
+          <view class="book-spine-text serif">{{item.spine}}</view>
+        </view>
+        <view class="book-info">
+          <view class="book-title">{{item.title}}</view>
+          <view class="book-author">{{item.author}} · {{item.cat}}</view>
+          <view class="book-meta">共 {{item.chapterCount}} 篇 · {{item.scope}} · {{item.pct > 0 ? '已读 ' + item.pct + '%' : '未开始'}}</view>
+          <view class="prog-bar">
+            <view class="prog-fill" style="width: {{item.pct}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-tip">未找到匹配的经典</view>
+  </view>
+</view>

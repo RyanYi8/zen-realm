@@ -1,0 +1,89 @@
+.zen-nav-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-default,
+.theme-paper {
+  background-color: #F5F2EB;
+  color: #2C2C2A;
+}
+
+.theme-transparent {
+  background-color: transparent;
+  color: #2C2C2A;
+}
+
+.theme-gray {
+  background-color: #E9ECEA;
+  color: #242826;
+}
+
+.theme-dark {
+  background-color: #1F2220;
+  color: #D8D6CF;
+}
+
+.zen-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24rpx;
+}
+
+.zen-nav-back {
+  position: absolute;
+  left: 24rpx;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-dark .zen-nav-back {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zen-nav-back-arrow {
+  font-size: 48rpx;
+  line-height: 1;
+  margin-top: -6rpx;
+  margin-left: -4rpx;
+  color: inherit;
+}
+
+.zen-nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.zen-nav-right {
+  position: absolute;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  color: #A67B5B;
+}
+
+.theme-dark .zen-nav-right {
+  background: rgba(255, 255, 255, 0.12);
+}

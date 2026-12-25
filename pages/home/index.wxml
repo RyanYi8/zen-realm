@@ -1,0 +1,130 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <image class="ink-bg-img" src="/assets/images/ink-bg.png" mode="aspectFill" />
+
+  <!-- 顶部道场标识 -->
+  <view class="brand-head home-brand" style="padding-top: {{statusBarHeight + 28}}px;">
+    <view class="brand-row">
+      <text class="brand-name home-brand-name">{{temple.name}}</text>
+      <view class="seal">{{temple.seal}}</view>
+    </view>
+    <view class="brand-sub">{{temple.subtitle}}</view>
+  </view>
+
+  <view class="pad">
+    <!-- 每日一禅 -->
+    <view class="card">
+      <view class="zen-top">
+        <view class="zen-label">
+          <image class="zen-label-ico" src="/assets/images/ico-lotus-accent.png" mode="aspectFit" />
+          <text>每日一禅</text>
+        </view>
+        <text class="zen-date">{{dateLabel}} · 农历{{lunarLabel}}</text>
+      </view>
+      <view class="zen-text serif">「{{quote.text}}」</view>
+      <view class="zen-author">—— {{quote.author}}</view>
+      <view class="zen-foot">
+        <view class="ghost-action" bindtap="onCopyQuote">复制文字</view>
+        <view class="ghost-action" bindtap="onOpenZenPoster">生成海报</view>
+      </view>
+    </view>
+
+    <!-- 今日修行 -->
+    <view class="practice-card">
+      <view class="practice-head">
+        <text class="practice-title">今日修行</text>
+        <view
+          class="{{checkedToday ? 'badge-checked' : 'badge-unchecked'}}"
+          bindtap="onCheckinTap"
+        >{{checkedToday ? '已打卡 ✓' : '未打卡 · 点击打卡'}}</view>
+      </view>
+      <view class="practice-grid">
+        <view class="practice-col">
+          <view class="practice-val">{{todayMeditationMin}} 分钟</view>
+          <view class="practice-lbl">今日静坐</view>
+        </view>
+        <view class="practice-col">
+          <view class="practice-val">{{todayMuyuCount}} 次</view>
+          <view class="practice-lbl">今日木鱼</view>
+        </view>
+        <view class="practice-col">
+          <view class="practice-val">{{streak}} 天</view>
+          <view class="practice-lbl">连续打卡</view>
+        </view>
+      </view>
+      <view class="practice-foot" bindtap="onContinueReadTap">
+        <text>{{lastBookSpine ? '继续阅读《' + lastBookSpine + '》' : '去文库开始今日阅读'}}</text>
+        <text>→</text>
+      </view>
+    </view>
+
+    <!-- 近期法会预告（仅显示进行中或未开始最近一场） -->
+    <view wx:if="{{upcomingEvent}}" class="notice-bar" bindtap="onNoticeBarTap">
+      <view class="notice-bar-left">
+        <image class="notice-ico" src="/assets/images/ico-calendar-accent.png" mode="aspectFit" />
+        <text class="notice-text">
+          <text wx:if="{{upcomingEvent.isDemo}}">示例 · </text>
+          <text class="notice-strong">{{upcomingEvent.title}}</text>
+          <text> · {{upcomingEvent.noticeDateLabel}}</text>
+        </text>
+      </view>
+      <text class="notice-arrow">›</text>
+    </view>
+
+    <!-- 4 宫格快捷入口 -->
+    <view class="grid-4">
+      <view class="tile" data-target="calendar" bindtap="onQuickTap">
+        <image class="tile-icon" src="/assets/images/ico-temple.png" mode="aspectFit" />
+        <view class="tile-text">法会日历</view>
+      </view>
+      <view class="tile" data-target="meditation" bindtap="onQuickTap">
+        <image class="tile-icon" src="/assets/images/ico-meditation.png" mode="aspectFit" />
+        <view class="tile-text">静坐计时</view>
+      </view>
+      <view class="tile" data-target="muyu" bindtap="onQuickTap">
+        <image class="tile-icon" src="/assets/images/ico-muyu.png" mode="aspectFit" />
+        <view class="tile-text">电子木鱼</view>
+      </view>
+      <view class="tile" data-target="audio" bindtap="onQuickTap">
+        <image class="tile-icon" src="/assets/images/ico-audio.png" mode="aspectFit" />
+        <view class="tile-text">雨林听音</view>
+      </view>
+    </view>
+
+    <!-- 精选文章 -->
+    <view class="sec-title">精选文章</view>
+    <scroll-view scroll-x class="pills-scroll" enable-flex>
+      <view class="pills">
+        <view
+          wx:for="{{artCategories}}"
+          wx:key="*this"
+          class="pill {{artFilter === item ? 'active' : ''}}"
+          data-cat="{{item}}"
+          bindtap="onFilterArticle"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <view
+      wx:for="{{filteredArticles}}"
+      wx:key="id"
+      class="art-card"
+      data-id="{{item.id}}"
+      bindtap="onArticleTap"
+    >
+      <image class="art-thumb" src="{{item.cover}}" mode="aspectFill" />
+      <view class="art-body">
+        <view class="art-title">{{item.title}}</view>
+        <view class="art-meta">{{item.category}} · {{item.readMin}}分钟阅读</view>
+      </view>
+    </view>
+  </view>
+
+  <poster-modal
+    visible="{{posterVisible}}"
+    type="zen"
+    payload="{{posterPayload}}"
+    copyText="{{posterCopyText}}"
+    copyLabel="复制禅语"
+    bind:close="onClosePoster"
+  />
+</view>

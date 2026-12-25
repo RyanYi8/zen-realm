@@ -1,0 +1,68 @@
+.art-pad {
+  padding-top: 12rpx;
+  padding-bottom: 180rpx;
+}
+
+.art-detail-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-ink);
+  margin: 12rpx 0 16rpx;
+}
+
+.art-detail-meta {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 28rpx;
+}
+
+.art-banner-wrap {
+  border-radius: 28rpx;
+  overflow: hidden;
+  border: 2rpx solid var(--border-line);
+  margin-bottom: 32rpx;
+}
+
+.art-banner {
+  width: 100%;
+  height: 280rpx;
+  display: block;
+}
+
+.art-content {
+  line-height: 1.9;
+  color: var(--text-ink);
+}
+
+.art-para {
+  margin-bottom: 28rpx;
+  text-align: justify;
+}
+
+.art-bottom-bar {
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.art-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.bar-chip {
+  padding: 12rpx 20rpx;
+  font-size: 24rpx;
+}
+
+.chip-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.share-chip {
+  padding: 14rpx 24rpx;
+  font-size: 24rpx;
+}

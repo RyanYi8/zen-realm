@@ -1,0 +1,134 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav title="静坐计时" />
+
+  <view class="pad med-pad">
+    <!-- 倒计时圆环与呼吸引导 -->
+    <view class="med-wrap">
+      <view class="breath-halo {{status === 'running' && breathEnabled ? 'run' : ''}}"></view>
+      <canvas id="medRingCanvas" type="2d" class="med-ring-canvas"></canvas>
+      <view class="med-mid">
+        <view class="med-clock">{{clockText}}</view>
+        <view class="med-quote">息虑忘机 · 静坐观心</view>
+        <view class="med-hint">
+          {{status === 'pending' ? '已结束 · 待保存' : (status === 'running' ? '均匀呼吸 · 吸气 … 呼气' : (status === 'paused' ? '已暂停' : '选择时长后开始'))}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 时长选择（2x3 网格适配 320px 窄屏） -->
+    <view wx:if="{{status === 'idle'}}" class="dur-grid">
+      <view
+        wx:for="{{presets}}"
+        wx:key="*this"
+        class="pill dur-pill {{durationMin === item && !isCustomDuration ? 'active' : ''}}"
+        data-min="{{item}}"
+        bindtap="onSelectPreset"
+      >{{item}}分钟</view>
+      <view
+        class="pill dur-pill {{isCustomDuration ? 'active' : ''}}"
+        bindtap="onOpenCustomDuration"
+      >{{isCustomDuration ? durationMin + '分钟' : '自定义'}}</view>
+    </view>
+
+    <view wx:if="{{status === 'pending'}}" class="card">
+      <view class="modal-title">本次 {{pendingMinutes}} 分钟静坐尚未保存</view>
+      <view class="modal-desc">记录暂存在内存中，小程序关闭后可能丢失。请检查存储空间后重试。</view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onDiscardPending">放弃记录</view>
+        <view class="btn-primary" bindtap="onRetrySave">重试保存</view>
+      </view>
+    </view>
+
+    <!-- 静坐配置卡 -->
+    <view class="menu-card">
+      <view class="menu-item">
+        <text>开始/结束引磬</text>
+        <view class="zen-sw {{chimeEnabled ? 'on' : ''}}" bindtap="onToggleChime">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="menu-item">
+        <text>呼吸引导动画</text>
+        <view class="zen-sw {{breathEnabled ? 'on' : ''}}" bindtap="onToggleBreath">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="menu-item">
+        <text>静坐期间屏幕常亮</text>
+        <view class="zen-sw {{keepAwake ? 'on' : ''}}" bindtap="onToggleKeepAwake">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onOpenAudioModal">
+        <text>背景白噪音</text>
+        <view class="menu-r">
+          <text class="bg-summary">{{activeBgSummary}}</text>
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态操作按钮 -->
+    <view wx:if="{{status === 'idle'}}" class="btn-primary" bindtap="onStart">开始静坐</view>
+    <view wx:if="{{status === 'running'}}" class="btn-outline full-btn" bindtap="onPause">暂停静坐</view>
+    <view wx:if="{{status === 'paused'}}" class="paused-row">
+      <view class="btn-primary paused-btn" bindtap="onResume">继续静坐</view>
+      <view class="btn-outline paused-btn danger-outline" bindtap="onRequestEarlyFinish">提前结束</view>
+    </view>
+
+    <view wx:if="{{status !== 'pending'}}" class="med-foot-tip">自然结束自动完成今日打卡 · 提前结束满 1 分钟可选计入</view>
+  </view>
+
+  <!-- 自定义时长弹窗 -->
+  <view wx:if="{{showCustomModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">自定义静坐时长</view>
+      <view class="modal-desc">请输入 1～120 之间的整数分钟数</view>
+      <input
+        class="custom-input"
+        type="number"
+        maxlength="3"
+        value="{{customDraft}}"
+        placeholder="1～120"
+        bindinput="onCustomInput"
+      />
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModals">取消</view>
+        <view class="btn-primary" bindtap="onConfirmCustomDuration">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提前结束确认弹窗（满 60 秒） -->
+  <view wx:if="{{showEarlyModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">提前结束静坐</view>
+      <view class="modal-desc">本次已静坐 {{earlyMins}} 分钟，是否计入静坐时长？（提前结束不触发自动打卡）</view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCommitEarlyDiscard">不计入</view>
+        <view class="btn-primary" bindtap="onCommitEarlyRecord">计入时长</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 背景白噪音选择弹窗（共用全局 4 轨混音） -->
+  <view wx:if="{{showAudioModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">选择背景白噪音</view>
+      <view class="modal-desc">与「听音」共用混音状态，最多同时播放 4 轨</view>
+      <view
+        wx:for="{{bgTracks}}"
+        wx:key="id"
+        class="menu-item"
+      >
+        <text>{{item.name}}</text>
+        <view class="zen-sw {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleBgTrack">
+          <view class="zen-sw-knob"></view>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-primary" bindtap="onCloseModals">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

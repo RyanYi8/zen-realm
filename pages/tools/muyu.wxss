@@ -1,0 +1,145 @@
+.muyu-pad {
+  padding-top: 8rpx;
+}
+
+.muyu-stage {
+  position: relative;
+  height: 440rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muyu-wrap {
+  position: relative;
+  width: 420rpx;
+  height: 380rpx;
+  transition: transform 0.08s ease;
+}
+
+.muyu-wrap.hit {
+  transform: scale(0.93);
+}
+
+.muyu-body-img {
+  width: 420rpx;
+  height: 380rpx;
+  display: block;
+}
+
+.muyu-mallet-img {
+  position: absolute;
+  right: 12rpx;
+  bottom: 24rpx;
+  width: 200rpx;
+  height: 140rpx;
+  transform-origin: 85% 80%;
+  transition: transform 0.08s ease;
+}
+
+.muyu-mallet-img.hit {
+  transform: rotate(-18deg) translate(-12rpx, -14rpx);
+}
+
+.muyu-ripple {
+  position: absolute;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ripple-0 {
+  animation: rippleA 0.65s ease-out forwards;
+}
+
+.ripple-1 {
+  animation: rippleB 0.65s ease-out forwards;
+}
+
+@keyframes rippleA {
+  0% { transform: scale(0.75); opacity: 0.55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes rippleB {
+  0% { transform: scale(0.75); opacity: 0.55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.merit-pop {
+  position: absolute;
+  top: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--primary-dark);
+  pointer-events: none;
+  animation: meritUp 0.9s ease-out forwards;
+}
+
+@keyframes meritUp {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-96rpx); }
+}
+
+.muyu-stats {
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.muyu-lbl {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.muyu-num {
+  font-size: 76rpx;
+  font-weight: 600;
+  color: var(--text-ink);
+  line-height: 1.25;
+}
+
+.muyu-total {
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+.bg-summary {
+  max-width: 300rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muyu-btn-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.muyu-act-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.preset-chips {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.text-input {
+  width: 100%;
+  height: 82rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid var(--border-line);
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  background: #FAF8F3;
+}

@@ -1,0 +1,63 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <image class="ink-bg-img" src="/assets/images/ink-bg.png" mode="aspectFill" />
+
+  <view class="brand-head" style="padding-top: {{statusBarHeight + 28}}px;">
+    <view class="brand-name">听音</view>
+    <view class="brand-sub">一念静心 · 听音息虑</view>
+  </view>
+
+  <view class="pad">
+    <!-- 3 个一键预设 -->
+    <view class="pills-center">
+      <view
+        wx:for="{{presets}}"
+        wx:key="id"
+        class="pill {{activePresetId === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onApplyPreset"
+      >{{item.name}}</view>
+    </view>
+
+    <!-- 6 轨独立混音 -->
+    <view wx:for="{{tracks}}" wx:key="id" class="track-card">
+      <view class="track-ico">
+        <image class="track-ico-img" src="{{item.icon}}" mode="aspectFit" />
+      </view>
+      <view class="track-mid">
+        <view class="track-top">
+          <text class="track-name">{{item.name}}</text>
+          <text class="track-vol">{{item.on ? item.vol + '%' : '已关'}}</text>
+        </view>
+        <slider
+          class="track-slider"
+          min="5"
+          max="100"
+          value="{{item.vol}}"
+          activeColor="#6B7C6E"
+          backgroundColor="#E4DFD5"
+          block-size="16"
+          block-color="#6B7C6E"
+          data-id="{{item.id}}"
+          bindchanging="onVolumeChanging"
+          bindchange="onVolumeChange"
+        />
+      </view>
+      <view class="zen-sw {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleTrack">
+        <view class="zen-sw-knob"></view>
+      </view>
+    </view>
+
+    <!-- 定时关闭与全部停止 -->
+    <view class="card timer-card">
+      <view class="timer-left" bindtap="onCycleTimer">
+        <view class="timer-title">
+          定时关闭 · <text class="timer-val">{{timerLabel}}</text>
+        </view>
+        <view class="timer-sub">已选 {{activeCount}}/{{maxTracks}} 轨（点击切换时长）</view>
+      </view>
+      <view class="btn-outline" bindtap="onStopAll">全部停止</view>
+    </view>
+
+    <view wx:if="{{lockTip}}" class="lock-tip">适合亮屏静心使用</view>
+  </view>
+</view>

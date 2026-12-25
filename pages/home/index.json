@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "poster-modal": "/components/poster-modal/index"
+  }
+}

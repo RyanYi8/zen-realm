@@ -1,0 +1,35 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <zen-nav title="文章详情" />
+
+  <view wx:if="{{article}}" class="pad art-pad">
+    <view class="art-detail-title">{{article.title}}</view>
+    <view class="art-detail-meta">{{article.category}} · {{article.date}} · 阅读 {{article.readMin}}分钟 · {{templeName}}</view>
+
+    <view class="art-banner-wrap">
+      <image class="art-banner" src="{{article.banner}}" mode="aspectFill" />
+    </view>
+
+    <view class="art-content" style="font-size: {{fontSize * 2}}rpx;">
+      <view wx:for="{{article.body}}" wx:key="*this" class="art-para">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip">该文章已下线或不存在</view>
+
+  <!-- 底部工具条 -->
+  <view wx:if="{{article}}" class="fixed-bottom-bar art-bottom-bar">
+    <view class="art-bar-group">
+      <view class="btn-outline bar-chip" data-delta="-1" bindtap="onAdjustFont">A-</view>
+      <view class="btn-outline bar-chip" data-delta="1" bindtap="onAdjustFont">A+</view>
+    </view>
+    <view class="art-bar-group">
+      <view class="btn-outline bar-chip {{isLiked ? 'chip-active' : ''}}" bindtap="onToggleLike">
+        {{isLiked ? '♥ 已赞' : '♡ 点赞'}}
+      </view>
+      <view class="btn-outline bar-chip {{isFav ? 'chip-active' : ''}}" bindtap="onToggleFav">
+        {{isFav ? '★ 已收藏' : '☆ 收藏'}}
+      </view>
+      <button class="btn-reset btn-sm-primary share-chip" open-type="share">分享</button>
+    </view>
+  </view>
+</view>

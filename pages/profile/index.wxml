@@ -1,0 +1,106 @@
+<view class="page-root {{nightMode ? 'night-mode' : ''}}">
+  <image class="ink-bg-img" src="/assets/images/ink-bg.png" mode="aspectFill" />
+
+  <view class="brand-head profile-head" style="padding-top: {{statusBarHeight + 28}}px;">
+    <view class="brand-name profile-title">我的</view>
+  </view>
+
+  <view class="pad">
+    <!-- 头像、昵称与今日打卡 -->
+    <view class="prof-top">
+      <view class="prof-user">
+        <view class="prof-avatar" bindtap="onOpenAvatar">
+          <image class="prof-avatar-img" src="{{avatarSrc}}" mode="aspectFit" />
+        </view>
+        <view class="prof-meta" bindtap="onOpenNickname">
+          <view class="prof-name">{{nickname}}</view>
+          <view class="prof-sub">{{templeName}} · 累计打卡 {{totalCheckinDays}} 天</view>
+        </view>
+      </view>
+      <view
+        class="btn-sm-primary {{checkedToday ? 'checkin-done' : ''}}"
+        bindtap="onCheckinTap"
+      >{{checkedToday ? '已打卡 ✓' : '今日打卡'}}</view>
+    </view>
+
+    <!-- 5 项修行统计卡（320px 窄屏友好排版） -->
+    <view class="card stats-card">
+      <view class="stats-5">
+        <view class="stat-col">
+          <view class="stat-val">{{streak}}</view>
+          <view class="stat-lbl">连续打卡</view>
+        </view>
+        <view class="stat-col">
+          <view class="stat-val">{{totalCheckinDays}}</view>
+          <view class="stat-lbl">累计打卡</view>
+        </view>
+        <view class="stat-col">
+          <view class="stat-val">{{totalMeditationMin}}</view>
+          <view class="stat-lbl">静坐(分)</view>
+        </view>
+        <view class="stat-col">
+          <view class="stat-val">{{totalMuyu}}</view>
+          <view class="stat-lbl">木鱼(次)</view>
+        </view>
+        <view class="stat-col">
+          <view class="stat-val">{{favTotal}}</view>
+          <view class="stat-lbl">收藏</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-card">
+      <view
+        wx:for="{{menus}}"
+        wx:key="route"
+        class="menu-item"
+        data-route="{{item.route}}"
+        bindtap="onMenuTap"
+      >
+        <text>{{item.label}}</text>
+        <view class="menu-r">
+          <text wx:if="{{item.sub}}">{{item.sub}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改本地昵称弹窗 -->
+  <view wx:if="{{showNicknameModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">修改本地昵称</view>
+      <input
+        class="modal-input"
+        maxlength="12"
+        value="{{nicknameDraft}}"
+        placeholder="请输入 1～12 字昵称"
+        bindinput="onNicknameInput"
+      />
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="onCloseModals">取消</view>
+        <view class="btn-primary" bindtap="onSaveNickname">保存</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择水墨头像弹窗 -->
+  <view wx:if="{{showAvatarModal}}" class="modal-mask" bindtap="onCloseModals">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">选择水墨头像</view>
+      <view class="avatar-grid">
+        <view
+          wx:for="{{avatars}}"
+          wx:key="id"
+          class="avatar-option {{avatarId === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSelectAvatar"
+        >
+          <image class="avatar-option-img" src="{{item.src}}" mode="aspectFit" />
+          <view class="avatar-option-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

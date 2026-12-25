@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "zen-nav": "/components/zen-nav/index",
+    "poster-modal": "/components/poster-modal/index"
+  }
+}
