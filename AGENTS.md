@@ -25,6 +25,8 @@
 
 按本地版本管理规则核对文档、页面名称与数量、原型导航、设计规范导出版本及相对链接。同步索引、项目 README 和本文件，在本地变更日志 `docs/CHANGELOG.md`中分别说明需求与视觉变化。
 
+仓库首页默认展示英文版 [README.md](README.md)，中文版见 [README.zh-CN.md](README.zh-CN.md)。更新项目说明时同步两种语言，保留顶部切换链接，共用同一版本的配图。
+
 ## 打包与安全
 
-`project.config.json` 已将 `docs/`、`README.md` 和 `AGENTS.md` 设为打包忽略项。严禁提交 `project.private.config.json`、真实 AppSecret 或个人备份数据。
+`project.config.json` 已将 `docs/`、`readme-assets/`、`README.md`、`README.zh-CN.md` 和 `AGENTS.md` 设为打包忽略项。严禁提交 `project.private.config.json`、真实 AppSecret 或个人备份数据。

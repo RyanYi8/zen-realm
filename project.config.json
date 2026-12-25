@@ -11,6 +11,10 @@
         "type": "file"
       },
       {
+        "value": "README.zh-CN.md",
+        "type": "file"
+      },
+      {
         "value": "AGENTS.md",
         "type": "file"
       },
