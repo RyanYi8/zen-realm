@@ -21,6 +21,10 @@
       {
         "value": "tests",
         "type": "folder"
+      },
+      {
+        "value": "readme-assets",
+        "type": "folder"
       }
     ],
     "include": []
